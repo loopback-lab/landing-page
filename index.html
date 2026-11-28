@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loopback.TI | Formatação, Montagem e Manutenção de PCs</title>
+    <meta name="description" content="Assistência técnica especializada em formatação, montagem de PC Gamer e Workstation, limpeza preventiva e upgrades.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.15) 0%, rgba(15, 23, 42, 0) 60%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl text-white tracking-tight">Loopback.TI<span class="text-cyan-400">.TI</span></span>
+                        <p class="text-[10px] text-slate-400 uppercase tracking-widest leading-none">Soluções em Hardware</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#servicos" class="hover:text-cyan-400 transition">Serviços</a>
+                    <a href="#diferenciais" class="hover:text-cyan-400 transition">Diferenciais</a>
+                    <a href="#como-funciona" class="hover:text-cyan-400 transition">Como Funciona</a>
+                    <a href="#faq" class="hover:text-cyan-400 transition">Dúvidas</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#orcamento" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-5 py-2.5 rounded-lg transition shadow-lg shadow-cyan-500/20 flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Solicitar Orçamento
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-3">
+            <a href="#servicos" class="block text-slate-300 hover:text-cyan-400 py-2">Serviços</a>
+            <a href="#diferenciais" class="block text-slate-300 hover:text-cyan-400 py-2">Diferenciais</a>
+            <a href="#como-funciona" class="block text-slate-300 hover:text-cyan-400 py-2">Como Funciona</a>
+            <a href="#faq" class="block text-slate-300 hover:text-cyan-400 py-2">Dúvidas</a>
+            <a href="#orcamento" class="block w-full text-center bg-cyan-500 text-slate-950 font-semibold py-3 rounded-lg mt-2">
+                Solicitar Orçamento
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden hero-glow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Atendimento Rápido e com Garantia
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Seu PC rápido, limpo e montado com <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">precisão técnica.</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg sm:text-xl mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Formatação completa sem perda de arquivos, montagem profissional de PCs Gamer ou Escritório e manutenção preventiva para acabar com travamentos e superaquecimento.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#orcamento" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-8 py-4 rounded-xl transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-3 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Chamar no WhatsApp
+                        </a>
+                        <a href="#servicos" class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-8 py-4 rounded-xl transition flex items-center justify-center gap-2 text-base">
+                            Ver Serviços
+                            <i class="fa-solid fa-arrow-down text-sm text-cyan-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="font-display font-bold text-2xl text-white">+500</p>
+                            <p class="text-xs text-slate-400">PCs Otimizados</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-white">90 Dias</p>
+                            <p class="text-xs text-slate-400">Garantia de Serviço</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-white">100%</p>
+                            <p class="text-xs text-slate-400">Transparência</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Card / Tech Graphic -->
+                <div class="relative hidden lg:block">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl blur opacity-20"></div>
+                    <div class="relative glass-card rounded-2xl p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-slate-700/60 pb-4 mb-6">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">diagnostico_sistema.exe</span>
+                        </div>
+                        
+                        <div class="space-y-4 font-mono text-sm">
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                                <span class="text-slate-300"><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Backup & Formatação Limpa</span>
+                                <span class="text-emerald-400 text-xs">OTIMIZADO</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                                <span class="text-slate-300"><i class="fa-solid fa-temperature-low text-cyan-400 mr-2"></i> Pasta Térmica Prata & Limpeza</span>
+                                <span class="text-cyan-400 text-xs">-18°C TEMP</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                                <span class="text-slate-300"><i class="fa-solid fa-screwdriver-wrench text-blue-400 mr-2"></i> Cable Management Profissional</span>
+                                <span class="text-blue-400 text-xs">AIRFLOW MAX</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                                <span class="text-slate-300"><i class="fa-solid fa-bolt text-amber-400 mr-2"></i> Upgrade SSD NVMe + RAM</span>
+                                <span class="text-amber-400 text-xs">10x MAIS RÁPIDO</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                            <span>Status: Pronto para alta performance</span>
+                            <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i> Garantia Inclusa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Especialidades</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Serviços completos para sua máquina</h2>
+                <p class="text-slate-400">Do computador de escritório ao setup gamer de alto desempenho, cada serviço é feito com ferramentas adequadas e cuidado extremo.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Formatação -->
+                <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-brands fa-windows"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Formatação e Otimização</h3>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                            Sistema lento, vírus ou tela azul? Deixamos seu Windows novo em folha sem você perder seus arquivos.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Backup seguro de arquivos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Windows/macOs atualizado</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Drivers oficiais e otimização</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Pacote de programas essenciais</li>
+                        </ul>
+                    </div>
+                    <a href="#orcamento" onclick="selectService('Formatação e Otimização')" class="block text-center py-2.5 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-sm transition">
+                        Orçar Formatação
+                    </a>
+                </div>
+
+                <!-- Card 2: Montagem -->
+                <div class="glass-card rounded-2xl p-6 hover:border-blue-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Montagem de PCs</h3>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                            Comprou as peças pela internet ou precisa de ajuda para escolher? Montamos seu PC Gamer ou Workstation.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Consultoria na escolha de peças</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Organização de cabos (Cable Mgmt)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Atualização de BIOS & XMP</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Testes de estresse e temperatura</li>
+                        </ul>
+                    </div>
+                    <a href="#orcamento" onclick="selectService('Montagem de PC')" class="block text-center py-2.5 rounded-lg bg-slate-800 hover:bg-blue-500 hover:text-slate-950 text-white font-semibold text-sm transition">
+                        Orçar Montagem
+                    </a>
+                </div>
+
+                <!-- Card 3: Manutenção -->
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Manutenção & Limpeza</h3>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                            PC não liga, desligando sozinho ou fazendo barulho? Fazemos o diagnóstico preciso e a limpeza interna.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Limpeza química e antiestática</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Troca de pasta térmica de alta condutividade</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Diagnóstico de placa, fonte e RAM</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Substituição de peças com defeito</li>
+                        </ul>
+                    </div>
+                    <a href="#orcamento" onclick="selectService('Manutenção e Limpeza')" class="block text-center py-2.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-white font-semibold text-sm transition">
+                        Orçar Manutenção
+                    </a>
+                </div>
+
+                <!-- Card 4: Upgrades -->
+                <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Upgrades de Performance</h3>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                            Dê uma vida nova ao seu notebook ou desktop antigo gastando muito menos do que comprar um novo.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Instalação de SSD SATA ou NVMe</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Expansão de Memória RAM</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Troca de Placa de Vídeo e Fonte</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Instalação de Water Cooler</li>
+                        </ul>
+                    </div>
+                    <a href="#orcamento" onclick="selectService('Upgrade de Hardware')" class="block text-center py-2.5 rounded-lg bg-slate-800 hover:bg-purple-500 hover:text-slate-950 text-white font-semibold text-sm transition">
+                        Orçar Upgrade
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais Section -->
+    <section id="diferenciais" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Por que escolher a TechPro?</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-6">Chega de técnicos que somem ou inventam defeitos.</h2>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        Sabemos como seu computador é essencial para seu trabalho, estudos ou lazer. Trabalhamos com honestidade técnica: você acompanha cada etapa do serviço por fotos e vídeos.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-cyan-400 shrink-0 text-xl">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Transparência em Tempo Real</h4>
+                                <p class="text-slate-400 text-sm mt-1">Enviamos fotos e vídeos do interior da sua máquina antes, durante e depois do serviço pelo WhatsApp.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0 text-xl">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Privacidade Garantida</h4>
+                                <p class="text-slate-400 text-sm mt-1">Seus dados, fotos e documentos pessoais são tratados com sigilo absoluto durante backups e formatações.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-blue-400 shrink-0 text-xl">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Agilidade e Atendimento Domiciliar</h4>
+                                <p class="text-slate-400 text-sm mt-1">Serviços simples resolvidos em até 24h. Consulte disponibilidade para retirada e entrega na sua região.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimentos -->
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-cyan-400">
+                        <div class="flex text-amber-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 italic text-sm mb-4">"Comprei todas as peças do meu PC Gamer na internet e estava com medo de montar errado. O trabalho de organização dos cabos ficou impecável e me mandaram vídeo testando tudo antes de entregar."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">RM</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">Marcos Menes</p>
+                                <p class="text-slate-500 text-xs">Montagem PC Gamer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-emerald-400">
+                        <div class="flex text-amber-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 italic text-sm mb-4">"Meu notebook demorava 5 minutos só para ligar. Me recomendaram colocar um SSD e formatar. Ficou mais rápido do que quando comprei! Preço justo e entrega no mesmo dia."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">CS</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">Aline Souza</p>
+                                <p class="text-slate-500 text-xs">Upgrade SSD + Formatação</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Passo a Passo</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Simples, rápido e sem burocracia</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-display font-bold text-cyan-400 mb-4 shadow-lg">1</div>
+                    <h3 class="text-white font-bold text-lg mb-2">Contato Inicial</h3>
+                    <p class="text-slate-400 text-sm">Você chama no WhatsApp, explica o problema ou o serviço que precisa e já recebe uma estimativa.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-display font-bold text-cyan-400 mb-4 shadow-lg">2</div>
+                    <h3 class="text-white font-bold text-lg mb-2">Avaliação Técnica</h3>
+                    <p class="text-slate-400 text-sm">Traz o equipamento ou agendamos a retirada. Fazemos o check-up completo para confirmar o orçamento.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-display font-bold text-cyan-400 mb-4 shadow-lg">3</div>
+                    <h3 class="text-white font-bold text-lg mb-2">Execução & Testes</h3>
+                    <p class="text-slate-400 text-sm">Após sua aprovação, executamos o serviço com peças de qualidade e realizamos bateria de testes.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-display font-bold text-emerald-400 mb-4 shadow-lg">4</div>
+                    <h3 class="text-white font-bold text-lg mb-2">Entrega & Garantia</h3>
+                    <p class="text-slate-400 text-sm">Você recebe seu PC funcionando perfeitamente, paga na entrega e conta com 90 dias de garantia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Dúvidas Frequentes</span>
+                <h2 class="font-display text-3xl font-bold text-white mt-2">Perguntas Comuns</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white font-semibold focus:outline-none">
+                        <span>Vou perder meus arquivos e fotos na formatação?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Não! Antes de iniciar a formatação, fazemos o backup completo das suas pastas principais (Documentos, Área de Trabalho, Imagens, Downloads, Vídeos) e devolvemos tudo organizado no mesmo lugar após o sistema novo ser instalado.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white font-semibold focus:outline-none">
+                        <span>Quanto tempo demora para formatar ou montar um PC?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Formatações e limpezas preventivas costumam ser entregues no mesmo dia ou em até 24 horas (dependendo do tamanho do backup). Montagens completas de PCs Gamer levam de 24h a 48h, pois incluímos organização avançada de cabos e testes de estresse.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white font-semibold focus:outline-none">
+                        <span>Vocês cobram para fazer orçamento?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Orçamentos para formatação, montagem e upgrades via WhatsApp são 100% gratuitos. Para máquinas que não ligam e exigem desmontagem em bancada para diagnóstico de defeito, avaliamos sem compromisso se o serviço for aprovado conosco.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white font-semibold focus:outline-none">
+                        <span>Quais são as formas de pagamento?</span>
+                        <i class="fa-solid fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Aceitamos Pix (com desconto), dinheiro, cartão de débito e cartão de crédito (com parcelamento em até 3x sem juros para serviços acima de R$ 200). O pagamento é feito somente na entrega do equipamento testado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Orcamento Section -->
+    <section id="orcamento" class="py-20 bg-gradient-to-b from-slate-900/60 to-slate-950 border-t border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-700/60">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">Atendimento Imediato</span>
+                        <h2 class="font-display text-3xl font-bold text-white mt-2 mb-4">Peça seu orçamento agora mesmo</h2>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Preencha os campos ao lado e clique no botão para enviar seu pedido formatado direto para o nosso WhatsApp. Respondemos em poucos minutos!
+                        </p>
+
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-location-dot text-cyan-400 w-5 text-center"></i>
+                                <span>Atendimento em [Sua Cidade e Região]</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-cyan-400 w-5 text-center"></i>
+                                <span>Seg a Sex: 09h às 17h | Sáb: 09h às 12h</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 w-5 text-center text-lg"></i>
+                                <span>(11) 99999-9999</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form que redireciona para o WhatsApp -->
+                    <form id="whatsapp-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1.5">Seu Nome</label>
+                            <input type="text" id="client-name" required placeholder="Ex: João Silva" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1.5">Tipo de Serviço</label>
+                            <select id="service-type" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition text-sm">
+                                <option value="Formatação e Otimização">Formatação e Otimização</option>
+                                <option value="Montagem de PC">Montagem de PC (Gamer / Trabalho)</option>
+                                <option value="Manutenção e Limpeza">Manutenção / Limpeza / Não liga</option>
+                                <option value="Upgrade de Hardware">Upgrade (SSD / RAM / Placa)</option>
+                                <option value="Outro Serviço">Outro / Dúvida Técnica</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1.5">Equipamento / Problema</label>
+                            <textarea id="client-msg" rows="3" required placeholder="Ex: Meu notebook está muito lento e esquentando bastante..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Enviar Orçamento via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-900 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; <span id="year"></span> Loopback.TI. Todos os direitos reservados.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="#" class="hover:text-cyan-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-full flex items-center justify-center text-3xl shadow-xl shadow-emerald-500/30 hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Atualizar ano no footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Selecionar serviço automaticamente ao clicar no botão do card
+        function selectService(serviceName) {
+            const select = document.getElementById('service-type');
+            select.value = serviceName;
+        }
+
+        // Enviar formulário direto para o WhatsApp
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // SUBSTITUA PELO SEU NÚMERO COM DDI + DDD (Ex: 5511999999999)
+            const seuWhatsApp = "5511999999999"; 
+
+            const nome = document.getElementById('client-name').value;
+            const servico = document.getElementById('service-type').value;
+            const mensagem = document.getElementById('client-msg').value;
+
+            const texto = `Olá! Meu nome é *${nome}*.\nGostaria de um orçamento para: *${servico}*.\n\n*Detalhes:* ${mensagem}`;
+            const url = `https://wa.me/${seuWhatsApp}?text=${encodeURIComponent(texto)}`;
+
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
